@@ -14,7 +14,7 @@ mk_pre_hooks() {
   find "${HOOK_DIR}"/pre -type f \
   | sort \
   | while read; do
-      echo "--pre-hook '${REPLY}'"
+      echo "--pre-hook ${REPLY}"
     done
 }
 
@@ -26,7 +26,16 @@ mk_post_hooks() {
   find "${HOOK_DIR}"/post -type f \
   | sort \
   | while read; do
-      echo "--post-hook '${REPLY}'"
+      echo "--post-hook ${REPLY}"
+    done
+}
+
+
+mk_deploy_hooks() {
+  find "${HOOK_DIR}"/deploy -type f \
+  | sort \
+  | while read; do
+      echo "--deploy-hook ${REPLY}"
     done
 }
 
@@ -111,6 +120,7 @@ get_cert() {
     "${_test_opts[@]}" \
     $(mk_pre_hooks) \
     $(mk_post_hooks) \
+    $(mk_deploy_hooks) \
   ;
   set +x
 }
