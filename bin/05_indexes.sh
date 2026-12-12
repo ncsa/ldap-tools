@@ -43,6 +43,17 @@ get_index_types_for_attr() {
 }
 
 
+check_index_types_for_attr() {
+  # echo "Current vals for ${name}"
+  # ls_index_types_for_attr "${name}"
+  # echo "Expected vals for ${name}"
+  # get_index_types_for_attr "${name}"
+  diff \
+    <( ls_index_types_for_attr "${name}" ) \
+    <( get_index_types_for_attr "${name}" )
+}
+
+
 
 # configure_memberof() {
 #   _dsconf plugin memberof \
@@ -72,9 +83,5 @@ get_index_types_for_attr() {
 ###
 
 for name in $(ls_attr_names); do
-  echo "Current vals for ${name}"
-  ls_index_types_for_attr "${name}"
-  echo "Expected vals for ${name}"
-  get_index_types_for_attr "${name}"
-  echo
+  check_index_types_for_attr "${name}" && echo "OKAY" || echo "Oh NONO"
 done
