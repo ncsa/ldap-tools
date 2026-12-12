@@ -3,7 +3,6 @@
 INSTALL_DIR='___INSTALL_DIR___'
 . "${INSTALL_DIR}"/lib/ds_lib.sh
 
-JQ="${INSTALL_DIR}"/bin/jq
 SUDO=
 declare -A CLIENT_IPS
 

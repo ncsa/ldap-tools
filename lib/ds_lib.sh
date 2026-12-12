@@ -53,6 +53,11 @@ REPL_DN='cn=replication manager,cn=config'
 POST_LOG_DIR="${DS_LOG_DIR}"/post_processed_logs
 TODAY=$( date +%Y%m%d )
 
+# Several scripts use JQ, make sure it's installed
+# (it will get removed if someone deletes the installdir
+#  during a reinstall of ldap-tools)
+JQ="${INSTALL_DIR}"/bin/jq
+
 
 ask_yes_no() {
   # Ask Yes or No
@@ -114,6 +119,7 @@ die() {
 
 
 _dsconf() {
+  [[ $DEBUG -eq $YES ]] && set -x
   $DSCONF \
     "${DS_INSTANCE_NAME}" \
     "${@}"
@@ -121,6 +127,7 @@ _dsconf() {
 
 
 _dsctl() {
+  [[ $DEBUG -eq $YES ]] && set -x
   $DSCTL \
     "${DS_INSTANCE_NAME}" \
     "${@}"
@@ -128,6 +135,7 @@ _dsctl() {
 
 
 _ldapsearch() {
+  [[ $DEBUG -eq $YES ]] && set -x
   $LDAPSEARCH \
     -H "${LDAPI}" \
     -Y EXTERNAL \
@@ -160,6 +168,13 @@ validate_file() {
     return ${NO}
   }
   return ${YES}
+}
+
+
+assert_jq() {
+  [[ -f "${JQ}" ]] || {
+    "${INSTALL_DIR}"/bin/install_jq.sh
+  }
 }
 
 
@@ -268,3 +283,6 @@ mk_passwd() {
   printf "${pwd_val}" >"${REPL_PW_FN}" #ensure there is no newline char
   chmod 400 "${REPL_PW_FN}"
 }
+
+# ensure jq is installed
+assert_jq

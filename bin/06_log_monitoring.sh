@@ -46,11 +46,6 @@ install_lap() {
 }
 
 
-install_jq() {
-  "${INSTALL_DIR}"/bin/install_jq.sh
-}
-
-
 setup_venv() {
   local _system_py3
   _system_py3=$( which python3 )
@@ -147,8 +142,6 @@ cleanup() {
 ###
 
 install_lap
-
-install_jq
 
 setup_venv
 

@@ -29,14 +29,8 @@ install_certbot_renewal_hook_files() {
 }
 
 
-assert_jq() {
-  # Deploy hook depends on JQ. Ensure it's installed
-  "${INSTALL_DIR}"/bin/install_jq.sh
-}
-
-
+###
 # Main
+###
 
 install_certbot_renewal_hook_files
-
-assert_jq
