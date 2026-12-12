@@ -35,7 +35,10 @@ get_index_types_for_attr() {
   local _attr_name
   _attr_name="${1}"
   declare -n vals="types_for_${_attr_name}"
-  echo "${vals[@]}"
+  for v in "${vals[@]}"; do
+    echo $v
+  done
+  | sort
 }
 
 
