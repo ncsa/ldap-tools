@@ -12,9 +12,16 @@ INSTALL_DIR='___INSTALL_DIR___'
 types_for_gidnumber=( eq pres sub )
 types_for_uidnumber=( eq pres sub )
 
-  ls_var_names() {
+ls_var_names() {
   for varname in "${!types_for_@}"; do
     echo "${varname}"
+  done
+}
+
+ls_attr_names() {
+  for varname in "${!types_for_@}"; do
+    attr_name="${!varname#types_for_}"
+    echo "${attr_name}"
   done
 }
 
@@ -46,4 +53,5 @@ types_for_uidnumber=( eq pres sub )
 # MAIN
 ###
 
-ls_var_names
+# ls_var_names
+ls_attr_names
