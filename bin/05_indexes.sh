@@ -48,7 +48,7 @@ check_index_types_for_attr() {
   # ls_index_types_for_attr "${name}"
   # echo "Expected vals for ${name}"
   # get_index_types_for_attr "${name}"
-  diff \
+  diff -y \
     <( ls_index_types_for_attr "${name}" ) \
     <( get_index_types_for_attr "${name}" )
 }
