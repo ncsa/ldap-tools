@@ -3,6 +3,8 @@
 INSTALL_DIR='___INSTALL_DIR___'
 . "${INSTALL_DIR}"/lib/ds_lib.sh
 
+JQ="${INSTALL_DIR}"/bin/jq
+
 # usage: dsconf [-v] [-j] instance backend index get [-h] --attr ATTR be_name
 #
 # usage: dsconf [-v] [-j] instance backend index set [-h] --attr ATTR
@@ -20,9 +22,17 @@ ls_var_names() {
 
 ls_attr_names() {
   for varname in "${!types_for_@}"; do
-    attr_name="${!varname#types_for_}"
+    attr_name="${varname#types_for_}"
     echo "${attr_name}"
   done
+}
+
+get_index_types_for_attr() {
+  local _attr_name
+  _attr_name="${1}"
+  dsconf -j backend index get --attr "${_attr_name}" userroot \
+  | "${JQ}" -r '.items[0].attrs.nsindextype[]' \
+  | sort
 }
 
 
