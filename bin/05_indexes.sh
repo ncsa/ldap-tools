@@ -14,11 +14,6 @@ JQ="${INSTALL_DIR}"/bin/jq
 types_for_gidnumber=( eq pres sub )
 types_for_uidnumber=( eq pres sub )
 
-ls_var_names() {
-  for varname in "${!types_for_@}"; do
-    echo "${varname}"
-  done
-}
 
 ls_attr_names() {
   for varname in "${!types_for_@}"; do
@@ -27,13 +22,22 @@ ls_attr_names() {
   done
 }
 
-get_index_types_for_attr() {
+ls_index_types_for_attr() {
   local _attr_name
   _attr_name="${1}"
   _dsconf -j backend index get --attr "${_attr_name}" userroot \
   | "${JQ}" -r '.items[0].attrs.nsindextype[]' \
   | sort
 }
+
+
+get_index_types_for_attr() {
+  local _attr_name
+  _attr_name="${1}"
+  declare -n vals="types_for_${_attr_name}"
+  echo "${vals[@]}"
+}
+
 
 
 # configure_memberof() {
@@ -63,7 +67,10 @@ get_index_types_for_attr() {
 # MAIN
 ###
 
-# ls_var_names
 for name in $(ls_attr_names); do
+  echo "Current vals for ${name}"
+  ls_index_types_for_attr "${name}"
+  echo "Expected vals for ${name}"
   get_index_types_for_attr "${name}"
+  echo
 done
