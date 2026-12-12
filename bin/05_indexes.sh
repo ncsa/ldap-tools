@@ -83,5 +83,7 @@ check_index_types_for_attr() {
 ###
 
 for name in $(ls_attr_names); do
+  echo "CHECKING INDEX ON ${name}"
   check_index_types_for_attr "${name}" && echo "OKAY" || echo "Oh NONO"
+  echo
 done
