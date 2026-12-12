@@ -30,7 +30,7 @@ ls_attr_names() {
 get_index_types_for_attr() {
   local _attr_name
   _attr_name="${1}"
-  dsconf -j backend index get --attr "${_attr_name}" userroot \
+  _dsconf -j backend index get --attr "${_attr_name}" userroot \
   | "${JQ}" -r '.items[0].attrs.nsindextype[]' \
   | sort
 }
@@ -64,4 +64,6 @@ get_index_types_for_attr() {
 ###
 
 # ls_var_names
-ls_attr_names
+for name in $(ls_attr_names); do
+  get_index_types_for_attr "${name}"
+done
