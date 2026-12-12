@@ -13,6 +13,7 @@ JQ="${INSTALL_DIR}"/bin/jq
 
 types_for_gidnumber=( eq pres sub )
 types_for_uidnumber=( eq pres sub )
+types_for_sudoHost=( eq pres )
 
 
 ls_attr_names() {
@@ -37,7 +38,7 @@ get_index_types_for_attr() {
   declare -n vals="types_for_${_attr_name}"
   for v in "${vals[@]}"; do
     echo $v
-  done
+  done \
   | sort
 }
 
