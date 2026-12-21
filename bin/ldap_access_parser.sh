@@ -6,7 +6,7 @@
 INSTALL_DIR='___INSTALL_DIR___'
 . "${INSTALL_DIR}"/lib/ds_lib.sh
 
-LAP="${INSTALL_DIR}"/bin/lap
+LAP="${INSTALL_DIR}"/bin/ldap_access_parser
 
 "${LAP}" -tail "${DS_LOG_DIR}"/access \
 | logger --tag 'ldap_access_parser' --size 4096
