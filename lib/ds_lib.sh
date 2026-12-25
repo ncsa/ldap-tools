@@ -21,6 +21,7 @@ LDAP_TOOLS_CONFIG="${INSTALL_DIR}"/conf/config
 DS_SERVER_INF="${HOME}"/.config/ldap/"${DS_INSTANCE_NAME}"/"${DS_INSTANCE_NAME}".inf
 DS_LIB_DIR=/var/lib/dirsrv/slapd-"${DS_INSTANCE_NAME}"
 DS_LDIF_DIR=/var/lib/dirsrv/slapd-"${DS_INSTANCE_NAME}"/ldif
+DS_BACKUP_DIR=/var/lib/dirsrv/slapd-"${DS_INSTANCE_NAME}"/bak
 DSE_LDIF_FILE=/etc/dirsrv/slapd-"${DS_INSTANCE_NAME}"/dse.ldif
 DNPW_FN="${HOME}"/.config/ldap/"${DS_INSTANCE_NAME}"/dnpw
 LDAPI="ldapi://%2frun%2fslapd-${DS_INSTANCE_NAME}".socket
@@ -50,8 +51,10 @@ REPL_PW_FN="${HOME}"/.config/ldap/"${DS_INSTANCE_NAME}"/replpw
 REPL_DN='cn=replication manager,cn=config'
 
 # custom cronjob related vars
-POST_LOG_DIR="${DS_LOG_DIR}"/post_processed_logs
 TODAY=$( date +%Y%m%d )
+NOW=$( date +%H%M%S )
+POST_LOG_DIR="${DS_LOG_DIR}"/post_processed_logs
+BACKUP_BASEDIR=/backups/ds389
 
 # Several scripts use JQ, make sure it's installed
 # (it will get removed if someone deletes the installdir

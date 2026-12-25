@@ -37,7 +37,7 @@ check_logs() {
 
 
 validate_entries() {
-  _ldapsearch -b "${DS_SUFFIX}" -s sub -x \
+  _ldapsearch -b "${DS_SUFFIX}" -s sub \
   | tail -7
 }
 
